@@ -14,78 +14,83 @@
       --text: #e5e7eb;
       --brand: #f4c430;
       --brand-d: #b99300;
-      --accent: #1f2937;
-      --ok: #16a34a;
-      --warn: #f59e0b;
-      --err: #dc2626;
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
+      height: 100%;
       margin: 0;
+      overflow: hidden; /* impede rolagem */
       font-family: 'Inter', system-ui, sans-serif;
       background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
       color: var(--text);
-      padding: 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
+      padding: 10px;
     }
 
     .wrap {
-      width: min(980px, 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      width: 100%;
+      max-width: 1000px;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 5px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand img {
-      width: 48px;
+      width: 40px;
       border-radius: 8px;
     }
 
     .brand h1 {
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: 700;
+      margin: 0;
     }
 
     .btn {
       background: linear-gradient(135deg, var(--brand), var(--brand-d));
       color: #111;
       border: none;
-      padding: 12px 16px;
-      border-radius: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      font-size: 0.8rem;
     }
-
-    .btn:hover { transform: scale(1.03); }
 
     .grid {
       display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex-grow: 1;
     }
-
-    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     input[type="number"] {
@@ -93,61 +98,50 @@
       background: #0b1324;
       color: #fff;
       border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 1rem;
-      margin-top: 4px;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(244,196,48,.15);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
     }
 
     .kpi {
       background: #0b1324;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid rgba(255,255,255,.08);
-      padding: 14px;
-      transition: transform .2s, box-shadow .2s;
+      padding: 6px;
+      margin: 3px 0;
+      text-align: center;
     }
 
-    .kpi:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 15px rgba(244,196,48,.25);
-    }
-
-    .label { color: var(--muted); font-size: .8rem; }
-    .value { font-size: 1.15rem; font-weight: 800; }
+    .label { color: var(--muted); font-size: .75rem; }
+    .value { font-size: 1rem; font-weight: 800; }
 
     .table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 16px;
+      font-size: 0.8rem;
     }
 
     .table th, .table td {
-      padding: 10px 6px;
+      padding: 4px 3px;
       border-bottom: 1px dashed rgba(255,255,255,.12);
       text-align: right;
     }
-
     .table th:first-child, .table td:first-child { text-align: left; }
 
-    canvas {
-      margin-top: 24px;
+    #grafico {
+      height: 22vh; /* ocupa 1/4 da tela */
       width: 100%;
+      border-radius: 8px;
       background: #0b1324;
-      border-radius: 12px;
-      padding: 16px;
+      padding: 4px;
     }
 
     footer {
-      margin-top: 24px;
+      font-size: 0.75rem;
       color: var(--muted);
-      font-size: 0.9rem;
       text-align: center;
+      margin-top: 2px;
     }
   </style>
 </head>
@@ -160,26 +154,26 @@
         <h1>Calculadora Ser Solidário — UNINASSAU</h1>
       </div>
       <div>
-        <button class="btn" onclick="window.print()">📄 PDF</button>
-        <button class="btn" onclick="exportarExcel()">📊 Excel</button>
+        <button class="btn" onclick="window.print()">PDF</button>
+        <button class="btn" onclick="exportarExcel()">Excel</button>
       </div>
     </header>
 
     <div class="grid">
       <section class="card">
-        <h2>Parâmetros</h2>
-        <label>Valor da mensalidade (R$)</label>
-        <input type="number" id="valorMensalidade" placeholder="Ex: 699.90" oninput="calcular()">
-        <label>Desconto da campanha (%)</label>
-        <input type="number" id="desconto" placeholder="Ex: 30" oninput="calcular()">
-        <label>Duração do curso (meses)</label>
-        <input type="number" id="duracaoCurso" placeholder="Ex: 48" oninput="calcular()">
-        <label>Valor da Oferta Ser Solidário (R$)</label>
+        <h3>Parâmetros</h3>
+        <label>Mensalidade (R$)</label>
+        <input type="number" id="valorMensalidade" oninput="calcular()">
+        <label>Desconto (%)</label>
+        <input type="number" id="desconto" oninput="calcular()">
+        <label>Duração (meses)</label>
+        <input type="number" id="duracaoCurso" oninput="calcular()">
+        <label>Oferta Ser Solidário (R$)</label>
         <input type="number" id="valorOferta" value="129" oninput="calcular()">
       </section>
 
       <section class="card">
-        <h2>Resumo</h2>
+        <h3>Resumo</h3>
         <div class="kpi"><div class="label">Mensalidade com desconto</div><div id="kpiDesc" class="value">—</div></div>
         <div class="kpi"><div class="label">Meses de diluição</div><div id="kpiMeses" class="value">—</div></div>
         <div class="kpi"><div class="label">Saldo Ser Solidário</div><div id="kpiSaldo" class="value">—</div></div>
@@ -201,8 +195,7 @@
     <canvas id="grafico"></canvas>
 
     <footer>
-      © 2025 UNINASSAU — Grupo Ser Educacional<br>
-      Desenvolvido para apoio institucional e campanhas de captação.
+      © 2025 UNINASSAU — Grupo Ser Educacional | Desenvolvido para apoio institucional.
     </footer>
   </div>
 
@@ -254,8 +247,9 @@
           }]
         },
         options: {
-          scales: { y: { beginAtZero: true } },
-          plugins: { legend: { display: false } }
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
         }
       });
     }
